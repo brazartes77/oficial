@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Braz Artes | Design Gráfico, Sites e Criativos Premium</title>
+  <meta name="description" content="Design gráfico criativo para marcas que querem se destacar. Flyers, rótulos, caixas, vídeos, sites, landing pages e tráfego pago." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050509;
+      --bg-soft: #0d0d17;
+      --card: rgba(255, 255, 255, 0.075);
+      --card-strong: rgba(255, 255, 255, 0.13);
+      --white: #ffffff;
+      --muted: #b9bad0;
+      --gold: #ffc400;
+      --gold-2: #ff9f1a;
+      --purple: #8b5cf6;
+      --pink: #ff3d9a;
+      --blue: #25d9ff;
+      --line: rgba(255, 255, 255, 0.14);
+      --gold-line: rgba(255, 196, 0, 0.34);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.52);
+      --radius: 28px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 196, 0, 0.13), transparent 28%),
+        radial-gradient(circle at 85% 18%, rgba(37, 217, 255, 0.10), transparent 28%),
+        radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.12), transparent 34%),
+        var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100% - 28px));
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(5, 5, 12, 0.76);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: 0 14px 44px rgba(0,0,0,0.35);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+      font-size: 1.1rem;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #101010;
+      box-shadow: 0 0 30px rgba(255, 196, 0, 0.35);
+      font-weight: 950;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+      font-weight: 900;
+      box-shadow: 0 0 26px rgba(255, 196, 0, 0.28);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      z-index: 98;
+      top: 78px;
+      left: 14px;
+      right: 14px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(8,8,14,0.94);
+      backdrop-filter: blur(18px);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .mobile-menu.active {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mobile-menu a {
+      padding: 14px;
+      border-radius: 16px;
+      color: #fff;
+      background: rgba(255,255,255,0.05);
+      font-weight: 800;
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 150px 0 82px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -30% -20%;
+      height: 360px;
+      background: radial-gradient(circle, rgba(255,196,0,0.16), transparent 62%);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      opacity: 0.86;
+      animation: float 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .orb.one {
+      width: 180px;
+      height: 180px;
+      left: -70px;
+      top: 190px;
+      background: radial-gradient(circle, var(--gold), transparent 70%);
+      filter: blur(18px);
+    }
+
+    .orb.two {
+      width: 230px;
+      height: 230px;
+      right: -90px;
+      top: 130px;
+      background: radial-gradient(circle, var(--blue), transparent 70%);
+      filter: blur(22px);
+      animation-delay: -2s;
+    }
+
+    .orb.three {
+      width: 140px;
+      height: 140px;
+      right: 9%;
+      bottom: 80px;
+      background: radial-gradient(circle, var(--pink), transparent 70%);
+      filter: blur(26px);
+      animation-delay: -4s;
+    }
+
+    .motion-shape {
+      position: absolute;
+      width: 150px;
+      height: 52px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.18), rgba(255,196,0,0.95));
+      filter: blur(1px);
+      transform: rotate(-18deg);
+      opacity: 0.7;
+      animation: streak 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .motion-shape.left {
+      left: 3%;
+      bottom: 18%;
+    }
+
+    .motion-shape.right {
+      right: 4%;
+      top: 36%;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(37,217,255,0.25), rgba(255,196,0,0.85));
+      animation-delay: -2.4s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-24px) rotate(8deg); }
+    }
+
+    @keyframes streak {
+      0%, 100% { transform: translateX(0) rotate(-18deg); opacity: 0.45; }
+      50% { transform: translateX(28px) rotate(-18deg); opacity: 0.9; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      align-items: center;
+      gap: 56px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      border: 1px solid var(--gold-line);
+      border-radius: 999px;
+      background: rgba(255,196,0,0.08);
+      color: #ffe39a;
+      font-weight: 800;
+      backdrop-filter: blur(16px);
+    }
+
+    .badge span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 18px var(--gold);
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 7vw, 6.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.08em;
+      font-weight: 950;
+      margin-bottom: 26px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 0%, #ffeeb8 25%, var(--gold) 55%, var(--blue) 95%);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.14rem;
+      line-height: 1.8;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-weight: 900;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+      box-shadow: 0 14px 40px rgba(255, 196, 0, 0.25);
+      border: 0;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(14px);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 54px rgba(255, 196, 0, 0.17);
+      border-color: rgba(255,255,255,0.34);
+    }
+
+    .hero-note {
+      display: inline-flex;
+      color: #fff7db;
+      font-weight: 850;
+      font-size: 0.98rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 570px;
+    }
+
+    .phone-mockup {
+      position: absolute;
+      inset: 30px 42px auto auto;
+      width: min(330px, 78vw);
+      height: 610px;
+      padding: 16px;
+      border-radius: 46px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.17), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: var(--shadow), 0 0 70px rgba(255, 196, 0, 0.16);
+      backdrop-filter: blur(20px);
+      transform: rotate(5deg);
+      animation: float 6.2s ease-in-out infinite;
+    }
+
+    .phone-screen {
+      height: 100%;
+      border-radius: 34px;
+      padding: 22px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,196,0,0.25), transparent 32%),
+        linear-gradient(155deg, rgba(10,10,18,0.96), rgba(24,18,6,0.94));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-weight: 850;
+      font-size: 0.86rem;
+    }
+
+    .post-card {
+      border-radius: 24px;
+      padding: 18px;
+      min-height: 180px;
+      background: linear-gradient(135deg, rgba(255,196,0,0.92), rgba(255,159,26,0.86));
+      color: #121212;
+      margin-bottom: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .post-card h3 {
+      font-size: 1.55rem;
+      letter-spacing: -0.05em;
+      margin-bottom: 12px;
+    }
+
+    .post-card p {
+      font-size: 0.88rem;
+      color: rgba(0,0,0,0.72);
+      line-height: 1.5;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-card {
+      height: 118px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 12px;
+      color: white;
+      font-weight: 950;
+      font-size: 0.9rem;
+    }
+
+    .floating-card {
+      position: absolute;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      animation: float 6.6s ease-in-out infinite;
+    }
+
+    .floating-card.one {
+      left: 0;
+      top: 90px;
+      width: 190px;
+      transform: rotate(-9deg);
+    }
+
+    .floating-card.two {
+      right: 0;
+      bottom: 80px;
+      width: 210px;
+      animation-delay: -3s;
+      transform: rotate(8deg);
+    }
+
+    .floating-card strong {
+      display: block;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.04em;
+      color: var(--gold);
+    }
+
+    .floating-card small {
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+    }
+
+    section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section-head {
+      max-width: 800px;
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4.5vw, 4.2rem);
+      letter-spacing: -0.07em;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .section-head p, .about-text p, .cta-box p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .profile-card, .about-text, .service-card, .price-card, .feature-card, .step-card, .showcase-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .profile-card {
+      min-height: 440px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px -60px auto auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,196,0,0.34), transparent 68%);
+      filter: blur(10px);
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      font-weight: 950;
+      box-shadow: 0 0 44px rgba(255,196,0,0.25);
+      z-index: 1;
+    }
+
+    .profile-card h3 {
+      font-size: 2rem;
+      letter-spacing: -0.06em;
+      margin-bottom: 12px;
+      z-index: 1;
+    }
+
+    .profile-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      z-index: 1;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      z-index: 1;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1.4rem;
+      color: white;
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .about-text {
+      padding: 36px;
+    }
+
+    .about-text p + p {
+      margin-top: 20px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card, .feature-card, .step-card {
+      padding: 26px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .service-card:hover, .feature-card:hover, .step-card:hover, .price-card:hover, .showcase-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,196,0,0.45);
+      background: var(--card-strong);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,196,0,0.22), rgba(37,217,255,0.13));
+      border: 1px solid rgba(255,196,0,0.18);
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3, .feature-card h3, .step-card h3, .price-card h3 {
+      font-size: 1.3rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+
+    .service-card p, .feature-card p, .step-card p, .price-card p, .price-card li {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.97rem;
+    }
+
+    .portfolio-premium {
+      padding: 98px 0;
+      background:
+        radial-gradient(circle at top left, rgba(255, 196, 0, 0.10), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(37, 217, 255, 0.08), transparent 28%),
+        rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+
+    .portfolio-tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 0 18px;
+      margin-bottom: 20px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .portfolio-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+
+    .chip:hover {
+      border-color: var(--gold-line);
+      color: var(--gold);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .showcase-card {
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .showcase-image {
+      position: relative;
+      overflow: hidden;
+      background: #080808;
+    }
+
+    .showcase-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.08), transparent 45%);
+      pointer-events: none;
+    }
+
+    .showcase-image img {
+      width: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .showcase-card:hover .showcase-image img {
+      transform: scale(1.035);
+    }
+
+    .showcase-content {
+      padding: 20px;
+    }
+
+    .showcase-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 30px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 196, 0, 0.10);
+      border: 1px solid rgba(255, 196, 0, 0.28);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .showcase-content h3 {
+      color: #fff;
+      font-size: 1.42rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      letter-spacing: -0.035em;
+    }
+
+    .showcase-content p {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .showcase-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .showcase-actions .btn {
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+    }
+
+    .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+
+    .price-card {
+      padding: 30px;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .price-card.popular {
+      border-color: rgba(255, 196, 0, 0.62);
+      background: linear-gradient(180deg, rgba(255,196,0,0.13), rgba(255,255,255,0.08));
+    }
+
+    .popular-label {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+      font-size: 0.72rem;
+      font-weight: 950;
+    }
+
+    .price {
+      font-size: 2.25rem;
+      font-weight: 950;
+      letter-spacing: -0.06em;
+      margin: 18px 0 8px;
+      color: var(--gold);
+    }
+
+    .price small {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin: 24px 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .price-card li::before {
+      content: "✓";
+      color: var(--gold);
+      font-weight: 900;
+      margin-right: 10px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+      font-weight: 950;
+      margin-bottom: 18px;
+    }
+
+    .cta-box {
+      position: relative;
+      overflow: hidden;
+      padding: 58px;
+      border-radius: 36px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,196,0,0.28), transparent 32%),
+        radial-gradient(circle at 86% 28%, rgba(37,217,255,0.22), transparent 34%),
+        linear-gradient(135deg, rgba(255,196,0,0.12), rgba(255,255,255,0.07));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-box p {
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+
+    .footer {
+      padding: 44px 0;
+      border-top: 1px solid var(--line);
+      background: rgba(0,0,0,0.2);
+    }
+
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 750;
+      font-size: 0.94rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links, .nav-cta {
+        display: none;
+      }
+
+      .menu-btn {
+        display: grid;
+        place-items: center;
+      }
+
+      .hero-grid, .about-grid, .services-grid, .prices-grid, .features-grid, .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 122px;
+      }
+
+      .hero-visual {
+        min-height: 620px;
+      }
+
+      .phone-mockup {
+        left: 25%;
+        right: auto;
+        transform: translateX(-50%) rotate(4deg);
+      }
+
+      .floating-card.one {
+        left: 0;
+      }
+
+      .floating-card.two {
+        right: 0;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container, .navbar {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .navbar {
+        top: 10px;
+        border-radius: 22px;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      h1 {
+        font-size: 3.1rem;
+      }
+
+      h2 {
+        font-size: 2.2rem;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-bottom: 58px;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero-visual {
+        min-height: 548px;
+      }
+
+      .phone-mockup {
+        width: 278px;
+        height: 518px;
+        padding: 12px;
+      }
+
+      .phone-screen {
+        padding: 18px;
+      }
+
+      .post-card {
+        min-height: 158px;
+      }
+
+      .floating-card {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .about-text, .profile-card, .service-card, .feature-card, .step-card, .price-card {
+        padding: 22px;
+      }
+
+      .cta-box {
+        padding: 34px 18px;
+      }
+
+      .hero-actions, .showcase-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .portfolio-premium {
+        padding: 76px 0;
+      }
+
+      .showcase-card {
+        border-radius: 24px;
+      }
+
+      .showcase-content {
+        padding: 18px;
+      }
+
+      .showcase-content h3 {
+        font-size: 1.32rem;
+      }
+
+      .price {
+        font-size: 2rem;
+      }
+    }
+
+    
+    .promo-banner {
+  position: relative;
+  overflow: hidden;
+  margin: 34px 0;
+  padding: 36px 20px;
+  border-radius: 34px;
+  text-align: center;
+  color: #111;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.7), transparent 22%),
+    linear-gradient(135deg, #fff1a6, #ffc400, #ff9f1a, #ffd700);
+  box-shadow: 0 0 80px rgba(255,196,0,.55);
+  animation: promoPulse 2s ease-in-out infinite;
+}
+
+.promo-banner::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.65), transparent);
+  animation: promoShine 3s linear infinite;
+}
+
+.promo-banner h2,
+.promo-list,
+.promo-banner .btn {
+  position: relative;
+  z-index: 3;
+}
+
+.promo-banner h2 {
+  font-size: clamp(2.2rem, 9vw, 4rem);
+  font-weight: 950;
+  line-height: .95;
+  margin-bottom: 20px;
+  color: #111;
+  text-shadow: 0 3px 0 rgba(255,255,255,.45);
+}
+
+.promo-list {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.promo-item {
+  background: rgba(0,0,0,.82);
+  color: #ffd700;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 22px;
+  padding: 18px 14px;
+  font-size: clamp(1.15rem, 5vw, 1.8rem);
+  font-weight: 950;
+  box-shadow: 0 14px 34px rgba(0,0,0,.32);
+}
+
+.promo-item strong {
+  color: #fff;
+}
+
+.promo-icon {
+  position: absolute;
+  z-index: 1;
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  font-weight: 950;
+  color: #fff;
+  opacity: .55;
+  filter: blur(.6px);
+  animation: iconFloat 3.5s ease-in-out infinite;
+}
+
+.promo-icon.ps {
+  top: 16px;
+  left: -18px;
+  background: #001e36;
+  color: #31a8ff;
+}
+
+.promo-icon.cd {
+  top: 45%;
+  right: -24px;
+  background: #083b18;
+  color: #7cff4f;
+  animation-delay: -1s;
+}
+
+.promo-icon.ibis {
+  bottom: 12px;
+  left: -20px;
+  background: #5b1616;
+  color: #ffdfdf;
+  animation-delay: -2s;
+}
+
+.promo-banner .btn {
+  width: 100%;
+  background: #111;
+  color: #ffd700;
+  border: 2px solid #fff1a6;
+  box-shadow: 0 0 30px rgba(0,0,0,.35);
+}
+
+@keyframes promoPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+@keyframes promoShine {
+  0% { transform: translateX(-60%) rotate(18deg); }
+  100% { transform: translateX(60%) rotate(18deg); }
+}
+
+@keyframes iconFloat {
+  0%,100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-18px) rotate(10deg); }
+}
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <a href="#inicio" class="logo" aria-label="Braz Artes">
+      <span class="logo-mark">B</span>
+      Braz Artes
+    </a>
+
+    <nav class="nav-links" aria-label="Menu principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#precos">Preços</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a class="nav-cta" href="https://wa.me/5511989864933" target="_blank" rel="noopener">Orçamento</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#precos">Preços</a>
+    <a href="#contato">Contato</a>
+    <a href="https://wa.me/5511989864933" target="_blank" rel="noopener">Solicitar orçamento</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <span class="orb one"></span>
+      <span class="orb two"></span>
+      <span class="orb three"></span>
+      <span class="motion-shape left"></span>
+      <span class="motion-shape right"></span>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="badge"><span></span> Design gráfico, sites e criativos premium</div>
+          <h1>Designs que fazem sua marca ser <span class="gradient-text">vista, lembrada e desejada.</span></h1>
+          <p>Crio artes profissionais para redes sociais, rótulos, caixas, vídeos, sites, landing pages e campanhas, ajudando marcas e negócios a se destacarem com visual forte e estratégico.</p>
+          <div class="hero-actions">
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-primary">Solicitar orçamento →</a>
+            <a href="#portfolio" class="btn btn-secondary">Ver portfólio</a>
+          </div>
+          <div class="hero-note">Sem design, sua marca passa despercebida. Com o Braz Artes, ela se torna impossível de ignorar.</div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="floating-card one">
+            <strong>+ impacto</strong>
+            <small>Artes pensadas para prender atenção e fortalecer sua marca.</small>
+          </div>
+
+          <div class="phone-mockup" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="screen-top">
+                <span>Braz Artes</span>
+                <span>● ● ●</span>
+              </div>
+              <div class="post-card">
+                <h3>Design que vende</h3>
+                <p>Visual forte, moderno e feito para transformar atenção em desejo.</p>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-card">Flyers</div>
+                <div class="mini-card">Rótulos</div>
+                <div class="mini-card">Sites</div>
+                <div class="mini-card">Vídeos</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card two">
+            <strong>Visual premium</strong>
+            <small>Portfólio, identidade e comunicação com aparência profissional.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="profile-card reveal">
+          <div class="avatar">BA</div>
+          <div>
+            <h3>Braz Artes</h3>
+            <p>Design gráfico criativo para marcas que querem se destacar, transmitir confiança e aparecer com mais profissionalismo.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>100%</b><span>Personalizado</span></div>
+            <div class="stat"><b>+</b><span>Presença visual</span></div>
+            <div class="stat"><b>★</b><span>Estética atual</span></div>
+          </div>
+        </div>
+
+        <div class="about-text reveal">
+          <p class="eyebrow">Sobre</p>
+          <h2>Braz Artes</h2>
+          <p>O Braz Artes nasceu para ajudar negócios, empreendedores e criadores de conteúdo a terem uma presença visual mais profissional. Meu trabalho é transformar ideias em artes bonitas, organizadas e estratégicas, sempre pensando em estética, comunicação e resultado.</p>
+          <p>Mais do que criar imagens bonitas, o objetivo é construir uma comunicação visual que chame atenção, gere confiança e ajude sua marca a vender melhor.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Serviços</p>
+          <h2>Serviços de design para sua marca crescer</h2>
+          <p>Escolha o tipo de material que sua marca precisa e tenha uma comunicação visual mais profissional, moderna e atrativa.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="icon">📱</div><h3>Artes para redes sociais</h3><p>Posts, stories, banners, criativos, flyers e materiais para divulgação digital.</p></article>
+          <article class="service-card reveal"><div class="icon">🏷️</div><h3>Rótulos e embalagens</h3><p>Rótulos, caixas e materiais impressos para valorizar produtos físicos.</p></article>
+          <article class="service-card reveal"><div class="icon">🎬</div><h3>Vídeos e motion</h3><p>Vídeos para divulgação, redes sociais, produtos e materiais com visual 3D.</p></article>
+          <article class="service-card reveal"><div class="icon">💻</div><h3>Sites e landing pages</h3><p>Páginas modernas, responsivas e focadas em apresentação, cliques e conversão.</p></article>
+          <article class="service-card reveal"><div class="icon">🚀</div><h3>Tráfego pago</h3><p>Criativos e apresentações de campanhas para anúncios com aparência profissional.</p></article>
+          <article class="service-card reveal"><div class="icon">✨</div><h3>Identidade visual</h3><p>Logotipo, paleta de cores, tipografia e elementos visuais para sua marca.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio-premium" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Portfólio premium</p>
+          <h2>Veja o que posso criar para sua marca</h2>
+          <p>Flyers, rótulos, caixas, vídeos, sites, landing pages e tráfego pago com visual forte, estratégico e profissional para impressionar seus clientes.</p>
+        </div>
+
+        <div class="portfolio-tabs reveal">
+          <a href="#card-flyers" class="chip">Flyers</a>
+          <a href="#card-rotulos" class="chip">Rótulos</a>
+          <a href="#card-caixas" class="chip">Caixas</a>
+          <a href="#card-videos" class="chip">Vídeos</a>
+          <a href="#card-sites" class="chip">Sites</a>
+          <a href="#card-landing" class="chip">Landing Pages</a>
+          <a href="#card-trafego" class="chip">Tráfego Pago</a>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card reveal" id="card-flyers">
+            <div class="showcase-image"><img src="assets/portfolio/flyers.png" alt="Portfólio de flyers Braz Artes"></div>
+            <div class="showcase-content">
+              <span class="showcase-label">Flyers</span>
+              <h3>Flyers que chamam atenção e vendem</h3>
+              <p>Criações estratégicas para promoções, produtos, farmácias, suplementos e divulgação digital com visual forte e profissional.</p>
+              <div class="showcase-actions">
+                <a href="assets/portfolio/flyers.png" target="_blank" class="btn btn-secondary">Ver imagem</a>
+                <a href="https://wa.me/5511989864933?text=Olá! Vi o design do seu flyer e gostaria de solicitar um orçamento para o meu negócio. Como funciona?" target="_blank" class="btn btn-primary">Quero algo assim</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-card reveal" id="card-rotulos">
+            <div class="showcase-image"><img src="assets/portfolio/rotulos.png" alt="Portfólio de rótulos Braz Artes"></div>
+            <div class="showcase-content">
+              <span class="showcase-label">Rótulos</span>
+              <h3>Rótulos premium para destacar seu produto</h3>
+              <p>Modelos criativos para suplementos, cosméticos e bebidas funcionais, com acabamento visual de alto impacto.</p>
+              <div class="showcase-actions">
+                <a href="assets/portfolio/rotulos.png" target="_blank" class="btn btn-secondary">Ver imagem</a>
+                <a href="https://wa.me/5511989864933?text=Olá! Preciso criar o rótulo para o meu produto e gostei do seu trabalho. Pode me passar os valores e prazos?" target="_blank" class="btn btn-primary">Solicitar rótulo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-card reveal" id="card-caixas">
+            <div class="showcase-image"><img src="assets/portfolio/caixas.png" alt="Portfólio de caixas e embalagens Braz Artes"></div>
+            <div class="showcase-content">
+              <span class="showcase-label">Caixas</span>
+              <h3>Embalagens que valorizam a marca</h3>
+              <p>Projetos visuais para caixas e embalagens com aparência premium, leitura clara e forte presença no mercado.</p>
+              <div class="showcase-actions">
+                <a href="assets/portfolio/caixas.png" target="_blank" class="btn btn-secondary">Ver imagem</a>
+                <a href="https://wa.me/5511989864933?text=Olá! Gostaria de um orçamento para caixas personalizadas com a identidade visual da minha marca." target="_blank" class="btn btn-primary">Solicitar embalagem</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-card reveal" id="card-videos">
+            <div class="showcase-image"><img src="assets/portfolio/videos.png" alt="Portfólio de vídeos Braz Artes"></div>
+            <div class="showcase-content">
+              <span class="showcase-label">Vídeos</span>
+              <h3>Vídeos criativos para redes sociais</h3>
+              <p>Edição, motion, vídeo de produto, vídeo social media e vídeo 3D para campanhas com mais retenção e impacto.</p>
+              <div class="showcase-actions">
+                <a href="assets/portfolio/videos.png" target="_blank" class="btn btn-secondary">Ver imagem</a>
+                <a href="https://wa.me/5511989864933?text=Olá! Quero produzir conteúdos em vídeo para a minha marca e gostaria de conhecer os seus pacotes de edição e criação." target="_blank" class="btn btn-primary">Quero um vídeo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-card reveal" id="card-sites">
+            <div class="showcase-image"><img src="assets/portfolio/sites.png" alt="Portfólio de sites Braz Artes"></div>
+            <div class="showcase-content">
+              <span class="showcase-label">Sites</span>
+              <h3>Sites modernos com cara profissional</h3>
+              <p>Layouts premium, responsivos e com foco em credibilidade, conversão e apresentação de marca.</p>
+              <div class="showcase-actions">
+                <a href="assets/portfolio/sites.png" target="_blank" class="btn btn-secondary">Ver imagem</a>
+                <a href="https://wa.me/5511989864933?text=Olá! Tenho interesse em desenvolver um site profissional para a minha empresa." target="_blank" class="btn btn-primary">Criar meu site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-card reveal" id="card-landing">
+            <div class="showcase-image"><img src="assets/portfolio/landing-pages.png" alt="Portfólio de landing pages Braz Artes"></div>
+            <div class="showcase-content">
+              <span class="showcase-label">Landing Pages</span>
+              <h3>Páginas feitas para converter</h3>
+              <p>Landing pages para produto, serviço e promoções, com estrutura pensada para gerar cliques, leads e vendas.</p>
+              <div class="showcase-actions">
+                <a href="assets/portfolio/landing-pages.png" target="_blank" class="btn btn-secondary">Ver imagem</a>
+                <a href="https://wa.me/5511989864933?text=Olá! Preciso de uma Landing Page focada em conversão para a minha próxima campanha." target="_blank" class="btn btn-primary">Criar landing page</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-card reveal" id="card-trafego">
+            <div class="showcase-image"><img src="assets/portfolio/trafego-pago.png" alt="Portfólio de tráfego pago Braz Artes"></div>
+            <div class="showcase-content">
+              <span class="showcase-label">Tráfego Pago</span>
+              <h3>Criativos e campanhas com visual profissional</h3>
+              <p>Apresentação de campanhas, criativos de anúncio e exemplos visuais para mostrar estratégia, performance e resultado.</p>
+              <div class="showcase-actions">
+                <a href="assets/portfolio/trafego-pago.png" target="_blank" class="btn btn-secondary">Ver imagem</a>
+                <a href="https://wa.me/5511989864933?text=Olá! Quero investir em anúncios online para atrair mais clientes e aumentar minhas vendas." target="_blank" class="btn btn-primary">Quero anunciar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-card reveal">
+            <div class="showcase-content" style="min-height:100%; display:flex; flex-direction:column; justify-content:center;">
+              <span class="showcase-label">Projeto personalizado</span>
+              <h3>Quer um visual exclusivo para sua marca?</h3>
+              <p>Posso criar um projeto do zero com identidade, estética e mensagem alinhadas ao seu negócio.</p>
+              <div class="showcase-actions">
+                <a href="https://wa.me/5511989864933?text=Olá! Tenho interesse em encomendar itens personalizados para o meu negócio." target="_blank" class="btn btn-primary">Solicitar orçamento</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="precos">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Tabela de preços</p>
+          <h2>Serviços criativos com preços claros</h2>
+          <p>Escolha o serviço ideal para sua marca. Os valores abaixo foram organizados com base nas informações do site antigo e podem ser ajustados quando quiser.</p>
+        </div>
+
+        <div class="prices-grid">
+          <article class="price-card reveal">
+            <h3>Logotipo para Divulgação</h3>
+            <p>Para uso em perfis de redes sociais, avatar, assinatura visual e divulgação digital.</p>
+            <div class="price">R$ 85,00 <small>/ unidade</small></div>
+            <ul><li>Criação personalizada</li><li>Versão para perfil de rede social</li><li>Arquivo digital pronto para uso</li><li>Ideal para marcas iniciantes</li></ul>
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-secondary">Pedir agora</a>
+          </article>
+
+          <article class="price-card popular reveal">
+        
+            <h3>Logotipo para Impressão</h3>
+            <p>Logo com acabamento profissional para materiais impressos e identidade visual.</p>
+            <div class="price">R$ 150,00 <small>/ unidade</small></div>
+            <ul><li>Criação profissional</li><li>Arquivo em alta qualidade</li><li>Uso digital e impresso</li><li>Visual marcante para sua marca</li></ul>
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-primary">Pedir agora</a>
+          </article>
+
+          <article class="price-card reveal">
+            <div class="popular-label">Mais procurado</div>
+            <h3>Rótulo para Impressão</h3>
+            <p>Design de rótulo profissional para produtos físicos, embalagens e divulgação.</p>
+            <div class="price">R$ 150,00 <small>/ unidade</small></div>
+            <ul><li>Layout personalizado</li><li>Arte para impressão</li><li>Visual atrativo para produto</li><li>Entrega digital organizada</li></ul>
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-secondary">Pedir agora</a>
+          </article>
+        </div>
+
+      
+
+        <div class="prices-grid">
+          <article class="price-card reveal">
+            <div class="popular-label">Mais procurado</div>
+            <h3>Caixa para Impressão</h3>
+            <p>Arte de embalagem personalizada para valorizar seu produto e sua marca.</p>
+            <div class="price">R$ 170,00 <small>/ unidade</small></div>
+            <ul><li>Design de caixa personalizada</li><li>Arte para impressão</li><li>Visual profissional para embalagem</li><li>Ideal para produtos físicos</li></ul>
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-secondary">Pedir agora</a>
+          </article>
+
+          <article class="price-card reveal">
+            <h3>Tabela para Divulgação</h3>
+            <p>Arte de tabela para cardápios, preços, serviços e divulgação nas redes sociais.</p>
+            <div class="price">R$ 65,00 <small>/ unidade</small></div>
+            <ul><li>Tabela visual personalizada</li><li>Formato para redes sociais</li><li>Organização clara das informações</li><li>Design moderno e chamativo</li></ul>
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-secondary">Pedir agora</a>
+          </article>
+
+          <article class="price-card reveal">
+            <h3>Flyer para Divulgação</h3>
+            <p>Flyer digital para promoções, lançamentos, eventos, serviços e redes sociais.</p>
+            <div class="price">R$ 65,00 <small>/ unidade</small></div>
+            <ul><li>Arte chamativa para divulgação</li><li>Formato para redes sociais</li><li>Texto e visual organizados</li><li>Ideal para campanhas rápidas</li></ul>
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-secondary">Pedir agora</a>
+          </article>
+        </div>
+
+        <div class="prices-grid">
+          <article class="price-card reveal">
+            <h3>Flyer para Impressão</h3>
+            <p>Flyer em alta qualidade para divulgação impressa, panfletos e materiais físicos.</p>
+            <div class="price">R$ 150,00 <small>/ unidade</small></div>
+            <ul><li>Arte preparada para impressão</li><li>Layout profissional</li><li>Visual de alto impacto</li><li>Entrega digital em alta qualidade</li></ul>
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-secondary">Pedir agora</a>
+          </article>
+
+          <article class="price-card reveal">
+            <h3>Vídeo para Divulgação</h3>
+            <p>Vídeo criativo para redes sociais, divulgação de produtos, serviços e campanhas.</p>
+            <div class="price">R$ 150,00 <small>/ unidade</small></div>
+            <ul><li>Vídeo para redes sociais</li><li>Visual moderno e dinâmico</li><li>Ideal para anúncios e divulgação</li><li>Formato digital pronto para postar</li></ul>
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-secondary">Pedir agora</a>
+          </article>
+
+           <div class="promo-banner reveal">
+            <div class="popular-label">Mais procurado</div>
+  <div class="promo-icon ps">Ps</div>
+  <div class="promo-icon cd">CDR</div>
+  <div class="promo-icon ibis">IBIS</div>
+
+  <h2>🔥 Promoção Relâmpago</h2>
+
+  <div class="promo-list">
+    <div class="promo-item"><strong>5 artes</strong> por R$ 65,00</div>
+    <div class="promo-item"><strong>10 artes</strong> por R$ 50,00</div>
+    <div class="promo-item"><strong>20 artes</strong> por R$ 50,00 + 1 vídeo de brinde</div>
+  </div>
+
+  <a href="https://wa.me/5511989864933?text=Olá! Quero aproveitar a promoção das artes." target="_blank" class="btn">
+    Quero aproveitar agora
+  </a>
+</div>
+
+        <div class="cta-box reveal" style="margin-top:34px; padding:38px;">
+          <h2 style="font-size:clamp(1.8rem,3.2vw,3rem);">Desconto para combos</h2>
+          <p>Precisa de mais de uma arte? Monte um combo com logotipo, flyer, tabela, rótulo, caixa, vídeo, site ou landing page e solicite uma condição especial.</p>
+          <div class="hero-actions" style="justify-content:center; margin-bottom:0;">
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-primary">Montar meu combo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Diferenciais</p>
+          <h2>Por que escolher o Braz Artes?</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal"><div class="icon">✦</div><h3>Design personalizado</h3><p>Nada de artes genéricas. Cada peça é criada para combinar com sua marca.</p></article>
+          <article class="feature-card reveal"><div class="icon">✓</div><h3>Visual profissional</h3><p>Sua marca passa mais confiança com uma presença visual bem construída.</p></article>
+          <article class="feature-card reveal"><div class="icon">⚡</div><h3>Comunicação estratégica</h3><p>Cada arte tem intenção, hierarquia visual e foco em clareza.</p></article>
+          <article class="feature-card reveal"><div class="icon">📁</div><h3>Entrega organizada</h3><p>Arquivos prontos para uso nas redes sociais, anúncios ou materiais digitais.</p></article>
+          <article class="feature-card reveal"><div class="icon">🤝</div><h3>Atendimento humanizado</h3><p>Criação alinhada com sua necessidade, seu objetivo e seu público.</p></article>
+          <article class="feature-card reveal"><div class="icon">🔥</div><h3>Estética atual</h3><p>Visual moderno, atrativo e pensado para chamar atenção nas redes sociais.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Processo</p>
+          <h2>Como funciona o processo</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal"><div class="step-number">1</div><h3>Briefing</h3><p>Você me conta o que precisa, seu estilo, objetivo e referências.</p></article>
+          <article class="step-card reveal"><div class="step-number">2</div><h3>Criação</h3><p>Desenvolvo as artes com base na identidade e proposta da sua marca.</p></article>
+          <article class="step-card reveal"><div class="step-number">3</div><h3>Ajustes</h3><p>Faço os ajustes necessários para deixar tudo alinhado com sua expectativa.</p></article>
+          <article class="step-card reveal"><div class="step-number">4</div><h3>Entrega</h3><p>Você recebe os arquivos prontos para usar nas redes sociais, impressão ou site.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>Pronto para deixar sua marca com aparência profissional?</h2>
+          <p>Se você quer artes bonitas, criativas e estratégicas, o Braz Artes pode transformar a forma como sua marca aparece para o público.</p>
+          <div class="hero-actions" style="justify-content:center; margin-bottom:0;">
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-primary">Solicitar orçamento agora</a>
+            <a href="https://wa.me/5511989864933" target="_blank" rel="noopener" class="btn btn-secondary">Falar pelo WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo"><span class="logo-mark">B</span> Braz Artes</div>
+        <p style="margin-top:12px; max-width:420px; line-height:1.7;">Design gráfico criativo para marcas que querem se destacar.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#precos">Preços</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <p>© 2026 Braz Artes. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => observer.observe(el));
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      menuBtn.textContent = mobileMenu.classList.contains('active') ? '×' : '☰';
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        menuBtn.textContent = '☰';
+      });
+    });
+  </script>
+</body>
+</html>
